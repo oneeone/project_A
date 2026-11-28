@@ -11,6 +11,7 @@
 - SciPy MILP容量约束最大覆盖模型；
 - 随机、人口优先和风险优先基线；
 - 乐观、中性和悲观情景；
+- 危险性、暴露度和可达性指标权重敏感性；
 - 救援点数量、时间限制和容量敏感性；
 - 风险和救援点检查图。
 
@@ -83,6 +84,7 @@ formal模式会拒绝任何data_status为mock的输入。
 - service_assignment.csv；
 - optimization_metrics.json；
 - baseline_comparison.csv；
+- risk_weight_sensitivity.csv；
 - sensitivity_analysis.csv；
 - scenario_analysis.csv；
 - risk_and_selected_sites.png。
@@ -102,6 +104,7 @@ formal模式会拒绝任何data_status为mock的输入。
 
 敏感性组合：
 
+- 风险模型每项权重分别调整-20\%、-10\%、+10\%、+20\%；
 - 救援点5、8、10个；
 - 最大服务时间20、30、40分钟；
 - 容量500、1000、1500人。

@@ -5,6 +5,7 @@ import pandas as pd
 from src.member_c.candidate_sites import filter_candidate_sites
 from src.member_c.facility_location import solve_facility_location
 from src.member_c.risk_assessment import calculate_risk
+from src.member_c.risk_sensitivity import run_risk_weight_sensitivity
 
 
 def assessment_config() -> dict:
@@ -93,6 +94,16 @@ class RiskTests(unittest.TestCase):
             result.set_index("grid_id").loc["G1", "risk_score"],
         )
         self.assertTrue((result["demand_score"] >= 0).all())
+
+    def test_weight_sensitivity_reports_all_configured_weights(self) -> None:
+        result = run_risk_weight_sensitivity(
+            base_grid(),
+            assessment_config(),
+            changes=[-0.20, 0.20],
+        )
+        self.assertEqual(len(result), (4 + 4 + 3) * 2)
+        self.assertTrue(result["spearman_rank_correlation"].between(-1, 1).all())
+        self.assertTrue(result["top_quartile_jaccard"].between(0, 1).all())
 
 
 class CandidateTests(unittest.TestCase):

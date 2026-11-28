@@ -18,6 +18,7 @@ from src.member_c.baselines import compare_baselines
 from src.member_c.candidate_sites import filter_candidate_sites
 from src.member_c.facility_location import solve_facility_location
 from src.member_c.risk_assessment import calculate_risk
+from src.member_c.risk_sensitivity import run_risk_weight_sensitivity
 from src.member_c.schemas import validate_assessment_grid
 from src.member_c.scenarios import SCENARIO_FACTORS, apply_scenario
 from src.member_c.sensitivity import run_sensitivity
@@ -119,6 +120,19 @@ def main() -> None:
     write_table(comparison, output / "baseline_comparison.csv")
 
     if args.with_sensitivity:
+        weight_changes = assessment_config.get("sensitivity", {}).get(
+            "weight_changes", [-0.20, -0.10, 0.10, 0.20]
+        )
+        risk_weight_sensitivity = run_risk_weight_sensitivity(
+            assessment,
+            assessment_config,
+            changes=[float(value) for value in weight_changes],
+        )
+        write_table(
+            risk_weight_sensitivity,
+            output / "risk_weight_sensitivity.csv",
+        )
+
         sensitivity_config = optimization_config["sensitivity"]
         sensitivity = run_sensitivity(
             risk,
