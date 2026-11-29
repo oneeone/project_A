@@ -25,6 +25,11 @@ A侧已确认final三栅格与candidate逐字节一致，因此评估网格的�
 评估网格共3690行，沿用冻结编号`G000001`至`G003690`。其中
 `data_status = final`，`version = final_v01`。
 
+修订说明：3690格中有2176格在CC过滤后无新增淹没，另有1514格至少含
+1个过滤后淹没像元。为保持C侧四级接口兼容，`intensity_class`字段不改；
+新增`flood_status`与`intensity_display_class`。制图、网格数量统计和文字
+表述必须使用`intensity_display_class`，不得把`no_flood`网格计入“一般”。
+
 ## 3. 面积与强度口径
 
 - 未过滤新增淹没：259731 px = 25.9731 km²。
@@ -41,11 +46,16 @@ A侧已确认final三栅格与candidate逐字节一致，因此评估网格的�
 2. `0.3774362353`
 3. `0.7457304164`
 
+仅统计有淹没网格时，一般、较强、强和极强分别为514、471、252和277格；
+四级对应面积仍为1.0626、3.9679、4.9986和14.6790 km²。
+
 ## 4. C侧使用要求
 
 风险计算必须直接按`grid_id`连接`assessment_grid_final_v01.csv`，不得重新生成
 网格编号或重算强度等级。人口、建筑、道路、设施和可达性字段由C侧追加；
 洪水危险性字段、强度等级、`data_status`与`version`不得覆盖。
+若风险模型读取`intensity_class`，必须先用`flood_status`屏蔽无淹没网格，
+或直接读取`intensity_display_class`。
 
 道路表为B侧对OSM/BBBike道路中心线与过滤后淹没斑块的叠加结果，共
 16行（4类道路×4级强度）。`cut_segments`表示模型识别的连续相交片段，

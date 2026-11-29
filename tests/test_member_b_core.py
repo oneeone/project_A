@@ -115,6 +115,13 @@ class IntensityAndGridTests(unittest.TestCase):
         self.assertFalse(result.table["grid_id"].duplicated().any())
         self.assertTrue(result.table["intensity_score"].between(0, 1).all())
         self.assertTrue(result.table["intensity_confidence"].between(0, 1).all())
+        dry = result.table["flood_area_km2"] == 0
+        self.assertTrue(
+            (result.table.loc[dry, "intensity_display_class"] == "无淹没").all()
+        )
+        self.assertTrue(
+            (result.table.loc[dry, "flood_status"] == "no_flood").all()
+        )
 
         invalid_grid = [dict(cell) for cell in grid_cells]
         invalid_grid[0]["grid_id"] = "G0000_0000"

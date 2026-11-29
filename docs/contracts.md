@@ -73,9 +73,15 @@
 | mean_flood_prob | float | 平均淹没概率 |
 | mean_uncertainty | float | 平均不确定性 |
 | intensity_score | float | 洪灾强度分数 |
-| intensity_class | string | 一般、较强、强、极强 |
+| intensity_class | string | 冻结兼容字段：一般、较强、强、极强 |
 | intensity_confidence | float | 0至1 |
+| flood_status | string | `flooded`或`no_flood` |
+| intensity_display_class | string | 展示与统计字段：无淹没、一般、较强、强、极强 |
 | data_status | string | mock、candidate或final |
+
+`intensity_class`为成员C既有程序保留四级接口；当
+`flood_status = no_flood`时，不得将该网格计入“一般”强度的数量统计，
+制图和论文统计统一使用`intensity_display_class`。
 
 成员C补充：
 
