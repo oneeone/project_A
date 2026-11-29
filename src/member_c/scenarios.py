@@ -24,6 +24,11 @@ def apply_scenario(frame: pd.DataFrame, scenario: str) -> pd.DataFrame:
         result["grid_area_km2"] * result["flood_ratio"]
     ).clip(lower=0.0)
     result["intensity_score"] = result["intensity_score"] * extent_factor
+    # The neutral scenario is the observed baseline.  Preserve the pixel-level
+    # affected-population overlay instead of replacing it with a coarser
+    # grid-mean-probability estimate.
+    if scenario == "neutral":
+        return result
     # Recalculate probability-weighted exposure under the changed scenario.
     for column in [
         "affected_population",

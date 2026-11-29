@@ -138,7 +138,11 @@ def solve_facility_location(
         constraints=LinearConstraint(matrix.tocsr(), lower, upper),
         options={"time_limit": float(time_limit_seconds), "presolve": True},
     )
-    if result.x is None or not result.success:
+    # HiGHS can return a feasible incumbent when a sensitivity run reaches its
+    # time limit.  Keep that solution and record the non-optimal status rather
+    # than discarding a valid scenario result.  Other failures still stop.
+    time_limited_with_incumbent = result.x is not None and int(result.status) == 1
+    if result.x is None or (not result.success and not time_limited_with_incumbent):
         raise RuntimeError(f"Facility-location solver failed: {result.message}")
 
     selected_values = result.x[:site_count]

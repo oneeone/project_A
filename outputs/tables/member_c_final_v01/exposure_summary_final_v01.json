@@ -1,0 +1,13 @@
+{
+  "grid_count": 3690,
+  "total_population": 900774.2601967426,
+  "affected_population": 1251.148824690214,
+  "osm_buildings": 316,
+  "osm_building_area_km2": 0.5501748018519088,
+  "osm_road_km": 2544.626072542375,
+  "osm_facilities": 31,
+  "slope_pixels_assigned": 3937983,
+  "mean_grid_slope_degree": 11.468249349339445,
+  "crs": "EPSG:32649",
+  "exposure_note": "Affected population uses pixel-level probability; other affected assets use grid mean probability."
+}

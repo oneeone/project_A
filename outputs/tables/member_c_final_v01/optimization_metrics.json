@@ -1,0 +1,14 @@
+{
+  "solver": "scipy_milp",
+  "solver_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "selected_sites": 8,
+  "total_demand": 742.4545650822809,
+  "covered_demand": 714.9418576800804,
+  "coverage_ratio": 0.9629435810672786,
+  "unmet_demand": 27.512707402200476,
+  "weighted_mean_travel_time_min": 8.599413546952007,
+  "max_travel_time_min": 29.998182106597092,
+  "high_risk_coverage_ratio": 0.9632998987311867,
+  "max_sites_parameter": 8,
+  "travel_limit_parameter_min": 30.0
+}

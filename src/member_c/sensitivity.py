@@ -16,6 +16,7 @@ def run_sensitivity(
     travel_limits: list[float],
     capacities: list[float],
     time_penalty_weight: float = 0.05,
+    time_limit_seconds: float = 15.0,
 ) -> pd.DataFrame:
     rows: list[dict] = []
     for max_sites in site_counts:
@@ -31,6 +32,7 @@ def run_sensitivity(
                         max_sites=int(max_sites),
                         max_travel_time_min=float(travel_limit),
                         time_penalty_weight=float(time_penalty_weight),
+                        time_limit_seconds=float(time_limit_seconds),
                     )
                     rows.append(
                         {

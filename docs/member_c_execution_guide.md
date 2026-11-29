@@ -43,6 +43,10 @@ mock时间矩阵不能用于论文正式结果。
 - DEM或坡度；
 - A生成的flood_probability和uncertainty。
 
+若正式A栅格已到位但本机缺少Rasterio/GeoPandas，可保留B的权威几何并生成正式评估网格：
+
+    python -m src.member_c.build_formal_assessment --probability <probability.tif> --mask <mask.tif> --uncertainty <uncertainty.tif> --study-mask <study_mask.tif> --grid-json <grid.json> --grid-gpkg <grid.gpkg> --output-dir <member_b_final>
+
 ### 第二步：下载OSM
 
     python -m src.member_c.osm_extract --boundary <boundary.gpkg> --output-dir <osm_dir>
@@ -57,6 +61,10 @@ mock时间矩阵不能用于论文正式结果。
 
     python -m src.member_c.worldpop --grid <assessment_grid.gpkg> --population-raster <worldpop.tif> --flood-probability <flood_probability.tif> --output <population.csv>
 
+对于WorldPop官方LZW分块GeoTIFF且本机没有Rasterio时，可使用：
+
+    python -m src.member_c.worldpop_lite --worldpop <worldpop.tif> --probability <flood_probability.tif> --boundary <boundary.geojson> --grid-json <grid.json> --output <population.csv> --summary <population_summary.json>
+
 若DEM以4个Copernicus GLO-30图幅提供，先拼接、按边界裁剪并计算坡度：
 
     python -m src.member_c.dem_prepare --input-dir <dem_tiles> --boundary <boundary.geojson> --output-dem <hengzhou_dem.tif> --output-slope <hengzhou_slope.tif>
@@ -65,9 +73,17 @@ mock时间矩阵不能用于论文正式结果。
 
     python -m src.member_c.spatial_exposure --grid <assessment_grid.gpkg> --buildings <osm_buildings.gpkg> --roads <osm_roads.gpkg> --facilities <osm_facilities.gpkg> --population-csv <population.csv> --output-gpkg <exposure_grid.gpkg> --output-csv <exposure_grid.csv>
 
+本机没有GeoPandas或Rasterio时，可使用冻结网格JSON、OSM GeoJSON和已生成坡度栅格：
+
+    python -m src.member_c.spatial_exposure_lite --assessment <assessment.csv> --grid-json <grid.json> --population <population.csv> --buildings <buildings.geojson> --roads <roads.geojson> --facilities <facilities.geojson> --slope <slope.tif> --output <exposure.csv> --summary <exposure_summary.json>
+
 ### 第五步：准备候选点
 
     python -m src.member_c.prepare_candidate_sites --facilities <osm_facilities.gpkg> --flood-probability <flood_probability.tif> --uncertainty <uncertainty.tif> --dem <dem.tif> --output-crs EPSG:32649 --output <raw_sites.csv>
+
+无GeoPandas/Rasterio时可直接采样GeoTIFF并检查与主道路连通分量的距离：
+
+    python -m src.member_c.prepare_candidate_sites_lite --facilities <facilities.geojson> --probability <probability.tif> --uncertainty <uncertainty.tif> --dem <dem.tif> --graphml <osm_drive.graphml> --output <raw_sites.csv> --summary <candidate_summary.json>
 
 再运行安全过滤：
 

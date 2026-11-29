@@ -1,0 +1,18 @@
+{
+  "source": "data\\external\\worldpop\\chn_pop_2025_CN_100m_R2024B_v1.tif",
+  "source_year": 2025,
+  "source_resolution_degree": 0.00083333333,
+  "window": {
+    "row_start": 36508,
+    "row_stop": 37289,
+    "column_start": 42352,
+    "column_stop": 43342
+  },
+  "population_pixels_inside_boundary": 118162,
+  "population_pixels_with_probability": 118137,
+  "grid_count": 3690,
+  "total_population": 900774.2601967426,
+  "affected_population": 1251.1488246902143,
+  "affected_population_ratio": 0.0013889704446227679,
+  "probability_sampling": "bilinear at WorldPop pixel centers"
+}

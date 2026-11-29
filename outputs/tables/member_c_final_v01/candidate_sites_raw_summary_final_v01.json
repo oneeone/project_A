@@ -1,0 +1,13 @@
+{
+  "candidate_count": 31,
+  "road_connected_count": 30,
+  "road_connection_limit_m": 500.0,
+  "nearest_road_node_max_m": 297.37259158681024,
+  "flood_probability_min": 2.44718991872213e-07,
+  "flood_probability_max": 0.9993685615817909,
+  "uncertainty_min": 6.262464483027866e-14,
+  "uncertainty_max": 0.009423126252710795,
+  "elevation_min_m": 56.07281454433794,
+  "elevation_max_m": 97.60827646049555,
+  "point_crs": "EPSG:32649"
+}
