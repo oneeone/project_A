@@ -13,6 +13,9 @@
     0.3774362353,
     0.7457304164
   ],
+  "no_flood_display_class": "无淹没",
+  "no_flood_rule": "filtered_flood_pixels == 0",
+  "compatibility_note": "intensity_class retains the frozen four-class interface; use intensity_display_class or flood_status for maps and counts",
   "area_weight": 0.5,
   "ratio_weight": 0.5,
   "component_filter": {

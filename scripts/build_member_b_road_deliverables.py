@@ -648,6 +648,19 @@ def build_road_map(
         font=font(22, True),
     )
 
+    north_x = map_x + map_width - 95
+    north_y = map_y + 95
+    draw.text((north_x - 12, north_y - 62), "N", fill=(20, 20, 20), font=font(28, True))
+    draw.polygon(
+        [
+            (north_x, north_y - 25),
+            (north_x - 18, north_y + 28),
+            (north_x, north_y + 18),
+            (north_x + 18, north_y + 28),
+        ],
+        fill=(20, 20, 20),
+    )
+
     png_path.parent.mkdir(parents=True, exist_ok=True)
     result.save(png_path, format="PNG", dpi=(300, 300), optimize=True)
 

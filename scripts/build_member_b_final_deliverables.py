@@ -45,12 +45,14 @@ FILTERED_FLOOD_AREA_KM2 = 24.7081
 MIN_COMPONENT_PIXELS = 10
 BREAKS = (0.1162346884, 0.3774362353, 0.7457304164)
 CLASSES = ("一般", "较强", "强", "极强")
+NO_FLOOD_CLASS = "无淹没"
 CLASS_COLORS = {
     "一般": (255, 237, 160),
     "较强": (254, 178, 76),
     "强": (240, 59, 32),
     "极强": (128, 0, 38),
 }
+NO_FLOOD_COLOR = (232, 235, 238)
 
 
 def sha256(path: Path) -> str:
@@ -254,6 +256,11 @@ def grid_statistics(
         row["intensity_score"] = float(score)
         row["intensity_class"] = classify_score(float(score))
         row["intensity_confidence"] = confidence(float(score), float(scaled))
+        has_flood = int(row["filtered_flood_pixels"]) > 0
+        row["flood_status"] = "flooded" if has_flood else "no_flood"
+        row["intensity_display_class"] = (
+            row["intensity_class"] if has_flood else NO_FLOOD_CLASS
+        )
         row["data_status"] = DATA_STATUS
         row["version"] = VERSION
     return rows
@@ -262,7 +269,12 @@ def grid_statistics(
 def build_summary_rows(grid_rows: list[dict[str, object]]) -> list[dict[str, object]]:
     summary: list[dict[str, object]] = []
     for class_name in CLASSES:
-        selected = [row for row in grid_rows if row["intensity_class"] == class_name]
+        selected = [
+            row
+            for row in grid_rows
+            if int(row["filtered_flood_pixels"]) > 0
+            and row["intensity_class"] == class_name
+        ]
         pixels = sum(int(row["filtered_flood_pixels"]) for row in selected)
         summary.append(
             {
@@ -298,6 +310,8 @@ def build_intensity_map(
     class_code = {name: index + 1 for index, name in enumerate(CLASSES)}
     class_raster = np.zeros((height, width), dtype=np.uint8)
     for row in grid_rows:
+        if int(row["filtered_flood_pixels"]) == 0:
+            continue
         class_raster[
             int(row["row_start"]):int(row["row_stop"]),
             int(row["column_start"]):int(row["column_stop"]),
@@ -312,7 +326,11 @@ def build_intensity_map(
 
     map_width = 2050
     map_height = int(round(map_width * cropped_classes.shape[0] / cropped_classes.shape[1]))
-    color_array = np.full((*cropped_classes.shape, 3), 250, dtype=np.uint8)
+    color_array = np.full(
+        (*cropped_classes.shape, 3),
+        NO_FLOOD_COLOR,
+        dtype=np.uint8,
+    )
     for class_name, code in class_code.items():
         color_array[cropped_classes == code] = CLASS_COLORS[class_name]
     map_image = Image.fromarray(color_array, mode="RGB").resize(
@@ -368,42 +386,75 @@ def build_intensity_map(
     )
 
     legend_x = map_x + map_width + 65
-    legend_y = map_y + 120
+    legend_y = map_y + 90
     draw.text((legend_x, legend_y - 65), "强度等级", fill=(30, 30, 30), font=font(31, True))
-    for index, class_name in enumerate(CLASSES):
+    legend_classes = (NO_FLOOD_CLASS, *CLASSES)
+    legend_colors = {NO_FLOOD_CLASS: NO_FLOOD_COLOR, **CLASS_COLORS}
+    for index, class_name in enumerate(legend_classes):
         y = legend_y + index * 92
         draw.rectangle(
             (legend_x, y, legend_x + 55, y + 55),
-            fill=CLASS_COLORS[class_name],
+            fill=legend_colors[class_name],
             outline=(80, 80, 80),
             width=2,
         )
         draw.text((legend_x + 72, y + 7), class_name, fill=(30, 30, 30), font=font(29))
 
     draw.text(
-        (legend_x, legend_y + 425),
+        (legend_x, legend_y + 520),
         "断点",
         fill=(30, 30, 30),
         font=font(29, True),
     )
     for index, value in enumerate(BREAKS):
         draw.text(
-            (legend_x, legend_y + 475 + index * 45),
+            (legend_x, legend_y + 570 + index * 45),
             f"b{index + 1} = {value:.10f}",
             fill=(55, 55, 55),
             font=font(22),
         )
     draw.text(
-        (legend_x, legend_y + 650),
+        (legend_x, legend_y + 745),
         "投影：EPSG:32649",
         fill=(65, 65, 65),
         font=font(22),
     )
     draw.text(
-        (legend_x, legend_y + 695),
+        (legend_x, legend_y + 790),
         "像元：10 m × 10 m",
         fill=(65, 65, 65),
         font=font(22),
+    )
+
+    bar_km = 10
+    bar_pixels = int(round((bar_km * 1000.0 / 10.0) * scale_x))
+    bar_x = map_x + 80
+    bar_y = map_y + map_height - 70
+    draw.line((bar_x, bar_y, bar_x + bar_pixels, bar_y), fill=(20, 20, 20), width=8)
+    draw.line((bar_x, bar_y - 12, bar_x, bar_y + 12), fill=(20, 20, 20), width=4)
+    draw.line(
+        (bar_x + bar_pixels, bar_y - 12, bar_x + bar_pixels, bar_y + 12),
+        fill=(20, 20, 20),
+        width=4,
+    )
+    draw.text(
+        (bar_x + bar_pixels // 2 - 45, bar_y - 50),
+        f"{bar_km} km",
+        fill=(20, 20, 20),
+        font=font(22, True),
+    )
+
+    north_x = map_x + map_width - 95
+    north_y = map_y + 95
+    draw.text((north_x - 12, north_y - 62), "N", fill=(20, 20, 20), font=font(28, True))
+    draw.polygon(
+        [
+            (north_x, north_y - 25),
+            (north_x - 18, north_y + 28),
+            (north_x, north_y + 18),
+            (north_x + 18, north_y + 28),
+        ],
+        fill=(20, 20, 20),
     )
 
     png_path.parent.mkdir(parents=True, exist_ok=True)
@@ -449,10 +500,17 @@ def main() -> None:
     summary_rows = build_summary_rows(grid_rows)
 
     class_counts = {row["class"]: int(row["n_cells"]) for row in summary_rows}
-    expected_class_counts = {"一般": 2690, "较强": 471, "强": 252, "极强": 277}
+    expected_class_counts = {"一般": 514, "较强": 471, "强": 252, "极强": 277}
     if class_counts != expected_class_counts:
         raise RuntimeError(
             f"intensity class counts differ: {class_counts} != {expected_class_counts}"
+        )
+    no_flood_count = sum(
+        int(row["filtered_flood_pixels"]) == 0 for row in grid_rows
+    )
+    if no_flood_count != 2176:
+        raise RuntimeError(
+            f"no-flood grid count differs: {no_flood_count} != 2176"
         )
     if sum(int(row["n_pixels"]) for row in summary_rows) != FILTERED_FLOOD_PIXELS:
         raise RuntimeError("intensity summary does not reconcile to filtered pixels")
@@ -485,6 +543,8 @@ def main() -> None:
         "intensity_score",
         "intensity_class",
         "intensity_confidence",
+        "flood_status",
+        "intensity_display_class",
         "data_status",
         "version",
     ]
@@ -503,6 +563,12 @@ def main() -> None:
             "method": "jenks",
             "classes": list(CLASSES),
             "breaks": list(BREAKS),
+            "no_flood_display_class": NO_FLOOD_CLASS,
+            "no_flood_rule": "filtered_flood_pixels == 0",
+            "compatibility_note": (
+                "intensity_class retains the frozen four-class interface; "
+                "use intensity_display_class or flood_status for maps and counts"
+            ),
             "area_weight": 0.5,
             "ratio_weight": 0.5,
             "component_filter": {
@@ -541,6 +607,9 @@ def main() -> None:
             "component_diagnostics": component_diagnostics,
             "intensity_breaks": list(BREAKS),
             "assessment_grid_cells": len(grid_rows),
+            "flooded_grid_cells": len(grid_rows) - no_flood_count,
+            "no_flood_grid_cells": no_flood_count,
+            "display_class_field": "intensity_display_class",
             "assessment_grid_crs": "EPSG:32649",
         },
     )
@@ -572,7 +641,7 @@ def main() -> None:
     build_intensity_map(grid_rows, study_mask, png_path, pdf_path)
 
     top_grids = sorted(
-        grid_rows,
+        [row for row in grid_rows if int(row["filtered_flood_pixels"]) > 0],
         key=lambda row: (
             float(row["intensity_score"]),
             float(row["flood_area_km2"]),
@@ -596,8 +665,9 @@ def main() -> None:
                 for row in top_grids
             ],
             "figure_caption": (
-                "过滤后新增淹没以一般等级网格为主，但较强至极强网格形成若干"
-                "局地集聚区，应作为道路阻断与救援资源配置的优先核查区域。"
+                "2176个无淹没网格以灰色单列；1514个有淹没网格中，"
+                "较强至极强等级形成若干局地集聚区，应作为道路阻断与"
+                "救援资源配置的优先核查区域。"
             ),
         },
     )

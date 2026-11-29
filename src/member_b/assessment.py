@@ -202,6 +202,12 @@ def aggregate_assessment_grid(
     table["intensity_confidence"] = intensity_confidence(
         scores, thresholds, normalized_uncertainty=uncertainty_scaled
     )
+    flooded = table["flood_area_km2"] > 0
+    table["flood_status"] = np.where(flooded, "flooded", "no_flood")
+    table["intensity_display_class"] = table["intensity_class"].where(
+        flooded,
+        "无淹没",
+    )
     table["data_status"] = data_status
 
     missing = set(ASSESSMENT_REQUIRED_COLUMNS) - set(table.columns)

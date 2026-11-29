@@ -27,5 +27,8 @@
     0.7457304164
   ],
   "assessment_grid_cells": 3690,
+  "flooded_grid_cells": 1514,
+  "no_flood_grid_cells": 2176,
+  "display_class_field": "intensity_display_class",
   "assessment_grid_crs": "EPSG:32649"
 }
