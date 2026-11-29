@@ -61,9 +61,16 @@
 \subsection{两种融合结构}
 \label{sec:q2-struct}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../outputs/figures/q2_arch.png}
+\caption{两种融合结构。(a) 早期拼接：5 通道仅在输入层拼接一次；(b) 双分支 + 逐级通道注意力：五级分辨率上各执行一次融合算子 $F$（拼接 $\to$ $1\times1$ 卷积降维 $\to$ BN $\to$ ReLU $\to$ SE），再送入共享解码器。两者解码器、损失与训练策略完全相同。}
+\label{fig:q2-arch}
+\end{figure}
+
 \subsubsection{早期拼接}
 
-把灾后 SAR 作为第 1 通道、灾前光学 4 通道依次拼接，得到 $x\in\mathbb{R}^{5\times512\times512}$，送入单个编码器--解码器：
+把灾后 SAR 作为第 1 通道、灾前光学 4 通道依次拼接，得到 $x\in\mathbb{R}^{5\times512\times512}$，送入单个编码器--解码器（图 \ref{fig:q2-arch}a）：
 \begin{equation}
 \hat p=\mathrm{Head}\Big(\mathrm{Dec}\big(E(x)\big)\Big).
 \label{eq:q2-early}
@@ -83,7 +90,7 @@ W_l\in\mathbb{R}^{C_l\times 2C_l},
 \mathrm{SE}(x)=x\odot\sigma_{g}\Big(W^{(2)}\sigma_{r}\big(W^{(1)}\mathrm{GAP}(x)\big)\Big),
 \label{eq:q2-se}
 \end{equation}
-$\mathrm{GAP}$ 为全局平均池化，$\sigma_r,\sigma_g$ 分别为 ReLU 与 Sigmoid，压缩比取 8。融合后的金字塔 $\{F_l\}$ 送入共享解码器。
+$\mathrm{GAP}$ 为全局平均池化，$\sigma_r,\sigma_g$ 分别为 ReLU 与 Sigmoid，压缩比取 8。融合后的金字塔 $\{F_l\}$ 送入共享解码器（图 \ref{fig:q2-arch}b）。
 
 与早期拼接相比，式 \eqref{eq:q2-fuse} 的容量更大（参数量 $1.84$ 倍，单 epoch 时间 $1.25$ 倍），它代表「结构更复杂是否值得」这一假设。
 
