@@ -1,4 +1,105 @@
 \appendix
 \section{代码与补充结果}
 
-放置必要代码说明、全部图表索引和补充实验。
+\subsection{数据清单}
+
+\begin{table}[H]
+\centering
+\caption{本文使用的数据与交接产物}
+\label{tab:app-data}
+\small
+\begin{tabular}{p{3.6cm}p{4.2cm}p{6.6cm}}
+\toprule
+数据/产物 & 来源 & 规格与用途 \\
+\midrule
+附件切片 1001--2000 & 赛题附件 & 灾后 SAR（GF-3、HH、8 位）+ 灾前光学 4 波段 + 标签，$256\times256$，1000 组全部配对；问题一、二的训练与评估 \\
+横州参考网格 & 成员 B 交付 & EPSG:32649、$10\ \mathrm{m}$，与行政边界外包矩形对齐；全部横州栅格的几何基准 \\
+研究区掩膜与边界 & 成员 B 交付 & 掩膜 $1$=研究区、$0$=区外、$255$=NoData；掩膜外一律不输出预测 \\
+$1\ \mathrm{km}$ 评估网格 & 成员 B 交付 & 3690 个单元（G000001--G003690），附冻结像素窗口与逐格面积；强度分级与风险评估的统计单元 \\
+6 波段影像栈 & 成员 B 交付 & 481.6 MB，SAR 按 $1\%/99\%$ 分位映射、第四通道固定 B08；横州推理输入 \\
+永久水体掩膜 & 成员 B 交付 & 233 KB，$51.8594\ \mathrm{km^2}$；用于抑制永久水体被误判为新增淹没 \\
+WorldPop / OSM / DEM & 公开数据 & 人口、路网与地形；问题四暴露与脆弱性、问题五通行时间 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{代码结构}
+
+\begin{table}[H]
+\centering
+\caption{主要脚本与作用}
+\label{tab:app-code}
+\small
+\begin{tabular}{p{6.4cm}p{8.0cm}}
+\toprule
+脚本 & 作用 \\
+\midrule
+\texttt{prepare/make\_split.py} & 按空间连续块划分训练/验证/测试集，防止相邻切片泄漏 \\
+\texttt{train/train\_unet.py} & 问题一 5 通道 U-Net 训练（3 个独立种子 2026/2027/2028） \\
+\texttt{train/train\_fusion.py} & 问题二四种输入配置（optical/sar/early/dual）训练，支持版本后缀 \\
+\texttt{eval/eval\_unet.py}、\texttt{eval/eval\_fusion.py} & 校准、阈值选择、IoU/Dice/精准率/召回率与面积误差评估 \\
+\texttt{eval/make\_final\_tables.py} & 块级分层自助法（5000 次）计算 IoU 与面积误差 $95\%$ 区间、配对检验，产出三张定稿表 \\
+\texttt{eval/make\_landcover\_error.py} & 光学特征 KMeans 分层（$k=5$）后的地类误差分析 \\
+\texttt{eval/make\_figures.py}、\texttt{make\_q2\_figures.py}、\texttt{make\_arch\_figure.py} & 论文全部图的生成脚本 \\
+\texttt{infer/run\_hengzhou\_inference.py} & 横州滑窗推理（512 窗、256 步长、3 种子集成），导出四件套并调用双校验 \\
+\texttt{infer/finalize\_candidate.py} & 候选版定稿为正式版：字节级复制栅格、更新元数据（状态、断点、区间、验收回执）并重算 SHA-256 \\
+\texttt{infer/pack\_final\_zip.py} & 正式版打包与校验值生成 \\
+\texttt{scripts/verify\_raster\_contract.py} & 栅格契约校验器：几何、值域、NoData、掩膜一致性、研究区覆盖率 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{复现步骤}
+
+在仓库根目录依次执行（Windows 下以 Python 3.13 全路径调用，此处以 \texttt{python} 代指）：
+
+\begin{verbatim}
+python -m src.member_a.prepare.make_split
+
+# 问题一：三个种子训练与评估
+python -m src.member_a.train.train_unet --seed 2026 --epochs 24
+python -m src.member_a.train.train_unet --seed 2027 --epochs 24
+python -m src.member_a.train.train_unet --seed 2028 --epochs 24
+python -m src.member_a.eval.eval_unet
+
+# 问题二：四种配置 x 三个种子（以 early 为例）
+python -m src.member_a.train.train_fusion --arch early --seed 2026 --epochs 15
+python -m src.member_a.eval.eval_fusion --suffix v01
+
+# 定稿表与误差区间（自助法 5000 次）
+python -m src.member_a.eval.make_final_tables --boot 5000
+
+# 横州正式产品：推理 -> 定稿 -> 打包 -> 契约校验
+python -m src.member_a.infer.run_hengzhou_inference --status candidate --version v01
+python -m src.member_a.infer.finalize_candidate
+python -m src.member_a.infer.pack_final_zip
+python scripts/verify_raster_contract.py \
+  --dir 成员A产出/04_栅格结果/hengzhou_final_v01 \
+  --ref 成员A产出/05_输入/hengzhou_p0_v01/hengzhou_reference_grid_final_v01.tif \
+  --study-mask 成员A产出/05_输入/hengzhou_p0_v01/study_area_mask_final_v01.tif
+\end{verbatim}
+
+正式产品与候选产品的三张栅格字节一致（SHA-256 前缀 \texttt{7e459ab8}、\texttt{e4e8d8ef}、\texttt{63b92e44}），校验器输出「$0$ 项致命、$1$ 项警告」，唯一警告为研究区内 $1$ 像元的源数据缺测，属已说明项。
+
+\subsection{产物索引}
+
+\begin{table}[H]
+\centering
+\caption{定稿表格与图件}
+\label{tab:app-outputs}
+\small
+\begin{tabular}{p{7.4cm}p{7.0cm}}
+\toprule
+文件 & 内容 \\
+\midrule
+\texttt{outputs/tables/q1\_final\_metrics.csv} & 问题一最终指标（含 IoU 与面积误差 $95\%$ 区间） \\
+\texttt{outputs/tables/q2\_final\_ablation.csv} & 问题二四配置消融与配对检验结果 \\
+\texttt{outputs/tables/landcover\_error\_final.csv} & 地类分层误差 \\
+\texttt{outputs/tables/area\_error\_ci\_test.json} & 自助法区间原始结果与产品面积反推 \\
+\texttt{outputs/tables/calibration\_reliability.csv} & 概率校准可靠性表 \\
+\texttt{outputs/figures/} & 论文图件 11 张（训练曲线、阈值、可靠性、不确定性、消融、地类、架构图等） \\
+\texttt{outputs/deliverables/hengzhou\_final\_v01/} & 正式版掩膜、元数据、SHA-256 清单与压缩包校验值 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
