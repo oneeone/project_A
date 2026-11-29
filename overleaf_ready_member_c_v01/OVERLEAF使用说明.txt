@@ -1,0 +1,8 @@
+1. 在 Overleaf 中新建“上传项目”。
+2. 上传 overleaf_ready_member_c_v01.zip。
+3. Main document 选择 main.tex。
+4. Compiler 选择 XeLaTeX。
+5. 点击 Recompile from scratch。
+
+图片已重新编码为标准 RGB PNG：figures/riskmap.png。
+请不要修改图片扩展名，也不要在文件名下划线前添加反斜杠。
