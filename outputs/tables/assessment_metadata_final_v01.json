@@ -1,0 +1,31 @@
+{
+  "version": "final_v01",
+  "data_status": "final",
+  "source_release": "hengzhou_final_v01.zip",
+  "source_release_sha256": "8fc579463452612e3b5c7e6e1e9d5bf541c49103b7e1418d25350c7d3a9af6e3",
+  "local_source_note": "Member A declared final rasters byte-identical to verified candidate-v01; the local run used those candidate TIFF bytes.",
+  "probability_sha256_prefix": "7e459ab8",
+  "mask_sha256_prefix": "e4e8d8ef",
+  "probability_local_sha256": "7e459ab89d4710c4a5ee82ca2e71f5d1cc709f0a2bd6dd9eff6dab2f9e69ea4e",
+  "mask_local_sha256": "e4e8d8ef12871fe50264b22e6b5a505a84dc57bdead4e8a6d6ebeaf0768ce9f0",
+  "uncertainty_local_sha256": "63b92e4490d24ab88e87e8a69d3280b645d397378d2c93648702de433e1528e2",
+  "flood_threshold": 0.36,
+  "total_flood_pixels": 259731,
+  "total_flood_area_km2": 25.9731,
+  "intensity_filtered_pixels": 247081,
+  "intensity_filtered_area_km2": 24.7081,
+  "component_diagnostics": {
+    "connectivity": 8,
+    "component_count": 7379,
+    "retained_component_count": 4490,
+    "retained_pixels": 247081,
+    "largest_component_pixels": 4038
+  },
+  "intensity_breaks": [
+    0.1162346884,
+    0.3774362353,
+    0.7457304164
+  ],
+  "assessment_grid_cells": 3690,
+  "assessment_grid_crs": "EPSG:32649"
+}

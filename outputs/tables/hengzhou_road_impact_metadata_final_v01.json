@@ -1,0 +1,183 @@
+{
+  "version": "final_v01",
+  "data_status": "final",
+  "source": {
+    "provider": "OpenStreetMap contributors / BBBike extract service",
+    "file": "planet_108.794_22.651_99d54e26.gpkg",
+    "sha256": "881dccb993e0c2c69480657862e0624fb774fbcafb52e5c8a3da68dae16cfe56",
+    "crs": "EPSG:4326",
+    "bounds_lon_lat": [
+      108.4155535,
+      22.3451738,
+      110.0903418,
+      23.2019747
+    ],
+    "requested_bbox_lon_lat": [
+      108.794,
+      22.491,
+      109.612,
+      23.129
+    ],
+    "created_utc": "2026-11-29T07:19:47Z"
+  },
+  "method": {
+    "flood_mask": "8-neighbour connected components >= 10 pixels",
+    "filtered_flood_pixels": 247081,
+    "filtered_flood_area_km2": 24.7081,
+    "road_projection": "EPSG:4326 to EPSG:32649",
+    "sample_step_m_maximum": 5.0,
+    "affected_definition": "Road sample intervals whose midpoints fall in filtered flood pixels",
+    "intensity_definition": "Highest final-v01 1 km grid intensity along each contiguous road/flood intersection",
+    "cut_segments_definition": "Model-inferred contiguous road/flood intersections; potential interruptions, not field-confirmed closures"
+  },
+  "component_diagnostics": {
+    "connectivity": 8,
+    "component_count": 7379,
+    "retained_component_count": 4490,
+    "retained_pixels": 247081,
+    "largest_component_pixels": 4038
+  },
+  "road_diagnostics": {
+    "line_features_total": 2327,
+    "line_features_included": 2217,
+    "line_features_with_flood_intersection": 65,
+    "geometry_parse_failures": 0
+  },
+  "total_affected_length_km": 2.7661,
+  "potential_cut_segments": 87,
+  "by_road_class": {
+    "高速": {
+      "length_km": 1.7788,
+      "potential_cut_segments": 54
+    },
+    "国道": {
+      "length_km": 0.0386,
+      "potential_cut_segments": 2
+    },
+    "省道": {
+      "length_km": 0.1514,
+      "potential_cut_segments": 8
+    },
+    "县乡及其他": {
+      "length_km": 0.7973,
+      "potential_cut_segments": 23
+    }
+  },
+  "by_intensity": {
+    "一般": {
+      "length_km": 1.0999,
+      "potential_cut_segments": 34
+    },
+    "较强": {
+      "length_km": 1.3667,
+      "potential_cut_segments": 37
+    },
+    "强": {
+      "length_km": 0.0,
+      "potential_cut_segments": 0
+    },
+    "极强": {
+      "length_km": 0.2996,
+      "potential_cut_segments": 16
+    }
+  },
+  "top_named_roads": [
+    {
+      "road_name": "深南高速",
+      "road_ref": "G0412",
+      "road_class": "高速",
+      "affected_length_km": 0.6021,
+      "potential_cut_segments": 18,
+      "maximum_intensity": "较强"
+    },
+    {
+      "road_name": "六钦高速",
+      "road_ref": "S43",
+      "road_class": "高速",
+      "affected_length_km": 0.346,
+      "potential_cut_segments": 9,
+      "maximum_intensity": "较强"
+    },
+    {
+      "road_name": "上横高速",
+      "road_ref": "S84",
+      "road_class": "高速",
+      "affected_length_km": 0.2269,
+      "potential_cut_segments": 7,
+      "maximum_intensity": "一般"
+    },
+    {
+      "road_name": "机耕路",
+      "road_ref": "",
+      "road_class": "县乡及其他",
+      "affected_length_km": 0.0913,
+      "potential_cut_segments": 1,
+      "maximum_intensity": "一般"
+    },
+    {
+      "road_name": "柳南高速",
+      "road_ref": "G72",
+      "road_class": "高速",
+      "affected_length_km": 0.0878,
+      "potential_cut_segments": 3,
+      "maximum_intensity": "较强"
+    },
+    {
+      "road_name": "",
+      "road_ref": "G80",
+      "road_class": "高速",
+      "affected_length_km": 0.0529,
+      "potential_cut_segments": 1,
+      "maximum_intensity": "较强"
+    },
+    {
+      "road_name": "",
+      "road_ref": "S310",
+      "road_class": "国道",
+      "affected_length_km": 0.0288,
+      "potential_cut_segments": 1,
+      "maximum_intensity": "极强"
+    },
+    {
+      "road_name": "宾钦高速",
+      "road_ref": "S43",
+      "road_class": "高速",
+      "affected_length_km": 0.0249,
+      "potential_cut_segments": 3,
+      "maximum_intensity": "较强"
+    },
+    {
+      "road_name": "",
+      "road_ref": "G324",
+      "road_class": "高速",
+      "affected_length_km": 0.02,
+      "potential_cut_segments": 1,
+      "maximum_intensity": "较强"
+    },
+    {
+      "road_name": "村路",
+      "road_ref": "",
+      "road_class": "县乡及其他",
+      "affected_length_km": 0.0099,
+      "potential_cut_segments": 1,
+      "maximum_intensity": "一般"
+    },
+    {
+      "road_name": "",
+      "road_ref": "S210",
+      "road_class": "国道",
+      "affected_length_km": 0.0098,
+      "potential_cut_segments": 1,
+      "maximum_intensity": "极强"
+    },
+    {
+      "road_name": "",
+      "road_ref": "X579",
+      "road_class": "省道",
+      "affected_length_km": 0.0049,
+      "potential_cut_segments": 1,
+      "maximum_intensity": "极强"
+    }
+  ],
+  "figure_caption": "潜在中断路段主要集中在较强至极强网格；结果表示模型淹没斑块与OSM道路中心线的空间交叠，不等同于现场封路记录。"
+}

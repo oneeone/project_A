@@ -1,0 +1,12 @@
+{
+  "version": "final_v01",
+  "data_status": "final",
+  "study_area_km2": 3452.8116,
+  "permanent_water_area_km2": 51.8594,
+  "newly_inundated_pixels": 259731,
+  "newly_inundated_area_km2": 25.9731,
+  "intensity_filtered_pixels": 247081,
+  "intensity_filtered_area_km2": 24.7081,
+  "intensity_filter_retained_share": 0.9512957636939757,
+  "note": "新增淹没已扣除永久水体；总淹没面积报告未过滤值，强度分级使用8邻域CC不少于10像元的过滤值。"
+}
