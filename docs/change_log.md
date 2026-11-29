@@ -14,6 +14,7 @@
 | 2026-11-29 | A | 研究区有效范围口径 | 参考栅格有效即视为研究区 | 必须读 `study_area_mask == 1`；`valid = 栈有效 ∩ 掩膜`，掩膜外一律 NoData | B 发现全 -9999 参考栅格被误用为掩膜（会出 97 万+ 区外假像元） | A 的推理与校验器、B 的强度分级、C 的评估网格 | 是（已按新口径重出 mock；真 candidate 直接按新口径出） |
 | 2026-11-29 | A | 交接一输入接口（v03） | v02 | v03：交付清单补 study_area_mask/边界/GPKG；P1 改为 Git LFS 入库；复验增加 `--study-mask` 口径；记录 3690 格冻结编号与逐格窗口 | 同步 B 已于 11-28 冻结的空间契约，消除文档与代码不一致 | A 的推理、C 的联调 | 否（只改文档与校验口径） |
 | 2026-11-29 | A | 结果表定稿（新增误差区间） | 三份 *_candidate_v01 | q1_final_metrics.csv / q2_final_ablation.csv / landcover_error_final.csv：指标列逐字段不变，新增 iou_ci_low/high 与 area_rel_err_ci_low/high（块分层自助法 5000 次），另出 area_error_ci_test.json | 第三天任务要求「完成面积误差区间」；论文需给不确定性而非单点 | B 的面积复核（点估计不变）、C 的强度分级（仍按 candidate 栅格）；final 栅格待 B 回执 | 否（仅新增列，无重算） |
+| 2026-11-29 | A | 横州正式栅格（candidate → final） | hengzhou_candidate_v01（status=candidate） | hengzhou_final_v01（status=final）：三栅格字节级复制改名，阈值 0.36 不变、未重训未重推；metadata 新增 product / intensity.breaks（0.1162346884, 0.3774362353, 0.7457304164）/ coverage.post_filter / calibration.brier(0.0315)·ece(0.0165) / evaluation 95% 区间 / verification.b_receipt；1 px 源缺测保留并写入 nodata_note | B 验收回执：淹没 259,731 px = 25.9731 km²、mask=1 与 prob≥0.36 差异 0 px；要求 A 发布 final 并固化 Jenks 断点 | B 的强度与道路分析（断点以 final metadata 为准；总淹没面积仍报未过滤 25.9731 km²，CC 过滤后 24.7081 km² 仅用于强度分级）、C 的评估网格（数值不变） | 否（栅格与 candidate 字节一致） |
 
 ## 变更原则
 
