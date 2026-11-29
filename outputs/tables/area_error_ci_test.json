@@ -1,0 +1,76 @@
+{
+ "method": "patch-level bootstrap, 5000 resamples, rng 2026, 2.5/97.5 pct",
+ "n_patches": {
+  "val": 151,
+  "test": 157
+ },
+ "config": {
+  "q1_model": "unet_ensemble3",
+  "q1_thr": 0.46,
+  "q1_prob": "prob_cal",
+  "q2_model": "fusion_early_3seed",
+  "q2_thr": 0.36,
+  "q2_dual_thr": 0.42,
+  "weight_suffix": "v02"
+ },
+ "q1_test_all": {
+  "iou": 0.8057,
+  "iou_ci95": [
+   0.7327,
+   0.8651
+  ],
+  "area_rel_err": 0.0927,
+  "area_rel_err_ci95": [
+   0.0198,
+   0.1953
+  ]
+ },
+ "q2_early_test_all": {
+  "iou": 0.8039,
+  "iou_ci95": [
+   0.7281,
+   0.8638
+  ],
+  "area_rel_err": 0.1114,
+  "area_rel_err_ci95": [
+   0.0353,
+   0.2197
+  ]
+ },
+ "q2_dual_test_all": {
+  "iou": 0.8031,
+  "iou_ci95": [
+   0.7266,
+   0.8637
+  ],
+  "area_rel_err": 0.1,
+  "area_rel_err_ci95": [
+   0.0243,
+   0.2072
+  ]
+ },
+ "paired_early_minus_dual": {
+  "diff_mean": 0.0008,
+  "diff_ci95": [
+   -0.0066661277568705905,
+   0.009135767752999261
+  ],
+  "p_le_zero": 0.443
+ },
+ "paired_early_minus_unet": {
+  "diff_mean": -0.0017,
+  "diff_ci95": [
+   -0.009043327510715229,
+   0.005592677200199366
+  ],
+  "p_le_zero": 0.6826
+ },
+ "product_scale": {
+  "pred_area_km2": 25.973,
+  "truth_area_km2_range_ci95": [
+   21.29,
+   25.09
+  ],
+  "note": "由 pred = truth*(1+rel_err) 反推：truth = pred/(1+rel_err)，区间按 test 集相对误差 95% CI 换算，仅作量级参考"
+ }
+}

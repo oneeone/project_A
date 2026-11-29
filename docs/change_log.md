@@ -13,6 +13,7 @@
 | 2026-11-28 | A | metadata 字段（新增 verification） | 无自检记录 | 新增 verification 块：a_verifier.exit + b_contract（pass / skipped / 问题列表）+ checked_at，随四件套一起交付 | B 读 metadata 即可知道产物是否过了双道契约校验，不必自行猜测 | B 的输入验收与入库 | 否（只增字段） |
 | 2026-11-29 | A | 研究区有效范围口径 | 参考栅格有效即视为研究区 | 必须读 `study_area_mask == 1`；`valid = 栈有效 ∩ 掩膜`，掩膜外一律 NoData | B 发现全 -9999 参考栅格被误用为掩膜（会出 97 万+ 区外假像元） | A 的推理与校验器、B 的强度分级、C 的评估网格 | 是（已按新口径重出 mock；真 candidate 直接按新口径出） |
 | 2026-11-29 | A | 交接一输入接口（v03） | v02 | v03：交付清单补 study_area_mask/边界/GPKG；P1 改为 Git LFS 入库；复验增加 `--study-mask` 口径；记录 3690 格冻结编号与逐格窗口 | 同步 B 已于 11-28 冻结的空间契约，消除文档与代码不一致 | A 的推理、C 的联调 | 否（只改文档与校验口径） |
+| 2026-11-29 | A | 结果表定稿（新增误差区间） | 三份 *_candidate_v01 | q1_final_metrics.csv / q2_final_ablation.csv / landcover_error_final.csv：指标列逐字段不变，新增 iou_ci_low/high 与 area_rel_err_ci_low/high（块分层自助法 5000 次），另出 area_error_ci_test.json | 第三天任务要求「完成面积误差区间」；论文需给不确定性而非单点 | B 的面积复核（点估计不变）、C 的强度分级（仍按 candidate 栅格）；final 栅格待 B 回执 | 否（仅新增列，无重算） |
 
 ## 变更原则
 
