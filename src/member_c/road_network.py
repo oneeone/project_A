@@ -1,8 +1,4 @@
-"""Optional formal road-network travel-time builder using OSMnx.
-
-The module imports OSMnx only when executed, so the rest of the member C pipeline
-remains usable before GIS dependencies are installed.
-"""
+"""Formal road-network travel-time builder with an optional OSMnx fast path."""
 
 from __future__ import annotations
 
@@ -10,7 +6,9 @@ import argparse
 from pathlib import Path
 
 import networkx as nx
+import numpy as np
 import pandas as pd
+from scipy.spatial import cKDTree
 
 from src.member_c.utils import read_table, require_columns, write_table
 
@@ -22,44 +20,82 @@ def build_road_matrix(
     *,
     point_crs: str,
 ) -> pd.DataFrame:
+    ox = None
     try:
         import osmnx as ox
-    except ImportError as exc:
-        raise RuntimeError("Install osmnx before building the formal road matrix") from exc
+    except ImportError:
+        pass
 
     require_columns(grids, ["grid_id", "center_x", "center_y"], "grids")
     require_columns(sites, ["site_id", "x", "y"], "sites")
-    graph = ox.load_graphml(graphml)
+    if ox is not None:
+        graph = ox.load_graphml(graphml)
+    else:
+        graph = nx.read_graphml(graphml)
     graph_crs = str(graph.graph.get("crs", ""))
     if graph_crs.lower() != point_crs.lower():
+        if ox is None:
+            raise ValueError(
+                f"Graph CRS {graph_crs!r} differs from point CRS {point_crs!r}; "
+                "install OSMnx to reproject it or rebuild the graph in the point CRS"
+            )
         graph = ox.project_graph(graph, to_crs=point_crs)
     if not all("travel_time" in data for _, _, data in graph.edges(data=True)):
+        if ox is None:
+            raise ValueError("Graph edges require numeric travel_time attributes")
         graph = ox.routing.add_edge_speeds(graph)
         graph = ox.routing.add_edge_travel_times(graph)
 
-    grid_nodes = ox.distance.nearest_nodes(
-        graph,
-        grids["center_x"].to_numpy(float),
-        grids["center_y"].to_numpy(float),
-    )
-    site_nodes = ox.distance.nearest_nodes(
-        graph,
-        sites["x"].to_numpy(float),
-        sites["y"].to_numpy(float),
-    )
+    for _, _, data in graph.edges(data=True):
+        data["travel_time"] = float(data["travel_time"])
+
+    if ox is not None:
+        grid_nodes = ox.distance.nearest_nodes(
+            graph,
+            grids["center_x"].to_numpy(float),
+            grids["center_y"].to_numpy(float),
+        )
+        site_nodes = ox.distance.nearest_nodes(
+            graph,
+            sites["x"].to_numpy(float),
+            sites["y"].to_numpy(float),
+        )
+        matrix_source = "osm_shortest_path"
+    else:
+        node_ids = list(graph.nodes)
+        coordinates = np.array(
+            [
+                [float(graph.nodes[node]["x"]), float(graph.nodes[node]["y"])]
+                for node in node_ids
+            ],
+            dtype=float,
+        )
+        if len(coordinates) == 0 or not np.isfinite(coordinates).all():
+            raise ValueError("Graph requires finite numeric x/y node coordinates")
+        tree = cKDTree(coordinates)
+        _, grid_indices = tree.query(grids[["center_x", "center_y"]].to_numpy(float))
+        _, site_indices = tree.query(sites[["x", "y"]].to_numpy(float))
+        grid_nodes = [node_ids[int(index)] for index in np.atleast_1d(grid_indices)]
+        site_nodes = [node_ids[int(index)] for index in np.atleast_1d(site_indices)]
+        matrix_source = "networkx_graphml_shortest_path"
 
     rows = []
-    for grid_id, source in zip(grids["grid_id"].astype(str), grid_nodes):
-        lengths = nx.single_source_dijkstra_path_length(graph, source, weight="travel_time")
-        for site_id, target in zip(sites["site_id"].astype(str), site_nodes):
-            seconds = lengths.get(target)
+    reverse_graph = graph.reverse(copy=False) if graph.is_directed() else graph
+    grid_pairs = list(zip(grids["grid_id"].astype(str), grid_nodes))
+    for site_id, target in zip(sites["site_id"].astype(str), site_nodes):
+        # Reverse-graph distances from a site equal forward distances from grids to it.
+        lengths = nx.single_source_dijkstra_path_length(
+            reverse_graph, target, weight="travel_time"
+        )
+        for grid_id, source in grid_pairs:
+            seconds = lengths.get(source)
             rows.append(
                 {
                     "grid_id": grid_id,
                     "site_id": site_id,
                     "travel_time_min": float(seconds / 60.0) if seconds is not None else 0.0,
                     "reachable": seconds is not None,
-                    "matrix_source": "osm_shortest_path",
+                    "matrix_source": matrix_source,
                 }
             )
     return pd.DataFrame(rows)

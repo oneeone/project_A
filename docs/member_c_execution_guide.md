@@ -47,9 +47,19 @@ mock时间矩阵不能用于论文正式结果。
 
     python -m src.member_c.osm_extract --boundary <boundary.gpkg> --output-dir <osm_dir>
 
+若使用BBBike下载的GeoPackage，且本机没有GeoPandas或OSMnx，可使用轻量转换器：
+
+    python -m src.member_c.bbbike_extract --input <bbbike.gpkg> --boundary <boundary.geojson> --output-dir <osm_dir>
+
+该转换器会按正式边界裁剪并输出建筑、道路、设施GeoJSON以及投影道路图`osm_drive.graphml`。
+
 ### 第三步：计算人口
 
     python -m src.member_c.worldpop --grid <assessment_grid.gpkg> --population-raster <worldpop.tif> --flood-probability <flood_probability.tif> --output <population.csv>
+
+若DEM以4个Copernicus GLO-30图幅提供，先拼接、按边界裁剪并计算坡度：
+
+    python -m src.member_c.dem_prepare --input-dir <dem_tiles> --boundary <boundary.geojson> --output-dem <hengzhou_dem.tif> --output-slope <hengzhou_slope.tif>
 
 ### 第四步：聚合空间暴露
 

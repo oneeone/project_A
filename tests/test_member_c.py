@@ -1,11 +1,15 @@
 import unittest
+from pathlib import Path
 
+import networkx as nx
 import pandas as pd
 
+from src.member_c.bbbike_extract import parse_other_tags
 from src.member_c.candidate_sites import filter_candidate_sites
 from src.member_c.facility_location import solve_facility_location
 from src.member_c.risk_assessment import calculate_risk
 from src.member_c.risk_sensitivity import run_risk_weight_sensitivity
+from src.member_c.road_network import build_road_matrix
 
 
 def assessment_config() -> dict:
@@ -107,6 +111,13 @@ class RiskTests(unittest.TestCase):
 
 
 class CandidateTests(unittest.TestCase):
+    def test_bbbike_other_tags_parser(self) -> None:
+        tags = parse_other_tags(
+            '"amenity"=>"hospital","maxspeed"=>"40","oneway"=>"yes"'
+        )
+        self.assertEqual(tags["amenity"], "hospital")
+        self.assertEqual(tags["maxspeed"], "40")
+
     def test_candidate_filter_rejects_flood_and_disconnected_sites(self) -> None:
         raw = pd.DataFrame(
             [
@@ -156,6 +167,32 @@ class CandidateTests(unittest.TestCase):
 
 
 class OptimizationTests(unittest.TestCase):
+    def test_networkx_graphml_road_matrix_without_osmnx(self) -> None:
+        graph = nx.DiGraph(crs="EPSG:32649")
+        graph.add_node("a", x=0.0, y=0.0)
+        graph.add_node("b", x=1000.0, y=0.0)
+        graph.add_edge("a", "b", travel_time=120.0)
+        graph.add_edge("b", "a", travel_time=120.0)
+        grids = pd.DataFrame(
+            [{"grid_id": "G1", "center_x": 0.0, "center_y": 0.0}]
+        )
+        sites = pd.DataFrame(
+            [{"site_id": "S1", "x": 1000.0, "y": 0.0}]
+        )
+        graphml = Path("data/interim/test_member_c_road.graphml")
+        try:
+            nx.write_graphml(graph, graphml)
+            matrix = build_road_matrix(
+                graphml,
+                grids,
+                sites,
+                point_crs="EPSG:32649",
+            )
+        finally:
+            graphml.unlink(missing_ok=True)
+        self.assertTrue(bool(matrix.loc[0, "reachable"]))
+        self.assertAlmostEqual(float(matrix.loc[0, "travel_time_min"]), 2.0)
+
     def test_solver_respects_capacity_and_site_limit(self) -> None:
         grids = calculate_risk(base_grid(), assessment_config())
         sites = pd.DataFrame(

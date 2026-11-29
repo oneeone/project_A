@@ -15,6 +15,13 @@ candidate_types:
   - hospital
   - stadium
   - shelter
+  - kindergarten
+  - bus_station
+  - marketplace
+  - parking
+  - pitch
+  - park
+  - assembly_point
   - public_facility
 
 constraints:
