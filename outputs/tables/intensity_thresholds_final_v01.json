@@ -1,0 +1,24 @@
+{
+  "version": "final_v01",
+  "data_status": "final",
+  "method": "jenks",
+  "classes": [
+    "一般",
+    "较强",
+    "强",
+    "极强"
+  ],
+  "breaks": [
+    0.1162346884,
+    0.3774362353,
+    0.7457304164
+  ],
+  "area_weight": 0.5,
+  "ratio_weight": 0.5,
+  "component_filter": {
+    "connectivity": 8,
+    "minimum_pixels": 10,
+    "filtered_flood_pixels": 247081,
+    "filtered_flood_area_km2": 24.7081
+  }
+}

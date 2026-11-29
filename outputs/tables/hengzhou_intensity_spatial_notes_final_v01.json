@@ -1,0 +1,186 @@
+{
+  "version": "final_v01",
+  "top_20_grids": [
+    {
+      "grid_id": "G000370",
+      "center_x": 319790.0,
+      "center_y": 2541270.0,
+      "flood_area_km2": 0.20550000000000002,
+      "flood_ratio": 0.20550000000000002,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G000453",
+      "center_x": 320790.0,
+      "center_y": 2539270.0,
+      "flood_area_km2": 0.1804,
+      "flood_ratio": 0.1804,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G000410",
+      "center_x": 320790.0,
+      "center_y": 2540270.0,
+      "flood_area_km2": 0.168,
+      "flood_ratio": 0.168,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G001096",
+      "center_x": 334790.0,
+      "center_y": 2529270.0,
+      "flood_area_km2": 0.1552,
+      "flood_ratio": 0.1552,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G001791",
+      "center_x": 316790.0,
+      "center_y": 2519270.0,
+      "flood_area_km2": 0.152,
+      "flood_ratio": 0.152,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G002286",
+      "center_x": 345790.0,
+      "center_y": 2513270.0,
+      "flood_area_km2": 0.1386,
+      "flood_ratio": 0.1386,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G001868",
+      "center_x": 317790.0,
+      "center_y": 2518270.0,
+      "flood_area_km2": 0.1327,
+      "flood_ratio": 0.1327,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G000454",
+      "center_x": 321790.0,
+      "center_y": 2539270.0,
+      "flood_area_km2": 0.13090000000000002,
+      "flood_ratio": 0.13090000000000002,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G000371",
+      "center_x": 320790.0,
+      "center_y": 2541270.0,
+      "flood_area_km2": 0.1296,
+      "flood_ratio": 0.1296,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G000994",
+      "center_x": 300790.0,
+      "center_y": 2530270.0,
+      "flood_area_km2": 0.12710000000000002,
+      "flood_ratio": 0.12710000000000002,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G001719",
+      "center_x": 316790.0,
+      "center_y": 2520270.0,
+      "flood_area_km2": 0.11130000000000001,
+      "flood_ratio": 0.11130000000000001,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G001253",
+      "center_x": 286790.0,
+      "center_y": 2526270.0,
+      "flood_area_km2": 0.1039,
+      "flood_ratio": 0.1039,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G000500",
+      "center_x": 321790.0,
+      "center_y": 2538270.0,
+      "flood_area_km2": 0.1032,
+      "flood_ratio": 0.1032,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G001965",
+      "center_x": 337790.0,
+      "center_y": 2517270.0,
+      "flood_area_km2": 0.0993,
+      "flood_ratio": 0.0993,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G001731",
+      "center_x": 328790.0,
+      "center_y": 2520270.0,
+      "flood_area_km2": 0.09670000000000001,
+      "flood_ratio": 0.09670000000000001,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G000561",
+      "center_x": 329790.0,
+      "center_y": 2537270.0,
+      "flood_area_km2": 0.0951,
+      "flood_ratio": 0.0951,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G001798",
+      "center_x": 323790.0,
+      "center_y": 2519270.0,
+      "flood_area_km2": 0.0926,
+      "flood_ratio": 0.0926,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G001646",
+      "center_x": 315790.0,
+      "center_y": 2521270.0,
+      "flood_area_km2": 0.09240000000000001,
+      "flood_ratio": 0.09240000000000001,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G001185",
+      "center_x": 287790.0,
+      "center_y": 2527270.0,
+      "flood_area_km2": 0.0891,
+      "flood_ratio": 0.0891,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    },
+    {
+      "grid_id": "G003050",
+      "center_x": 302790.0,
+      "center_y": 2503270.0,
+      "flood_area_km2": 0.0888,
+      "flood_ratio": 0.0888,
+      "intensity_score": 1.0,
+      "intensity_class": "极强"
+    }
+  ],
+  "figure_caption": "过滤后新增淹没以一般等级网格为主，但较强至极强网格形成若干局地集聚区，应作为道路阻断与救援资源配置的优先核查区域。"
+}

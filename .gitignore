@@ -59,6 +59,7 @@ env/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+tmp/
 
 # Experiment logs
 runs/
